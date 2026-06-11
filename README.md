@@ -1,10 +1,42 @@
+<div align="center">
+
 # AI Trend Sentinel 🛰️
 
-> Your crypto trading command center — live coin **sentiment**, **whale** movements, and **profit/loss predictions**, all in one calm, dark-mode dashboard. Stand watch over the market so you don't have to squint at ten tabs at once.
+### Your crypto trading command center — live coin **sentiment**, **whale** movements, and **profit/loss predictions**, all in one calm, dark-mode dashboard.
+
+Stand watch over the market so you don't have to squint at ten tabs at once.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+[![React 18](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Supabase](https://img.shields.io/badge/Supabase-Auth%20%26%20Edge-3ecf8e?logo=supabase&logoColor=white)](https://supabase.com/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
+
+![AI Trend Sentinel demo](assets/demo.gif)
+
+<sub>▶️ Live walkthrough — swap `assets/demo.gif` with your own screen recording.</sub>
+
+</div>
+
+---
 
 AI Trend Sentinel pulls market chatter, on-chain whale activity, and Binance market data into a single React dashboard, then layers sentiment scoring and prediction views on top. It's built for the moment you want the *shape* of the market at a glance — bullish, bearish, or just plain choppy — without drowning in raw numbers.
 
 ![Dashboard](docs/media/dashboard.png)
+
+## 📑 Table of Contents
+
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Getting Started](#-getting-started)
+- [Configuration](#-configuration)
+- [Project Structure](#️-project-structure)
+- [Available Scripts](#-available-scripts)
+- [Live Demo](#-live-demo)
+- [Contributing](#-contributing)
+- [License](#-license)
 
 ---
 
@@ -37,9 +69,10 @@ AI Trend Sentinel pulls market chatter, on-chain whale activity, and Binance mar
 | UI | **shadcn/ui** (Radix primitives) + **Tailwind CSS** |
 | Charts | **Recharts** |
 | Data | **@tanstack/react-query** |
-| Backend / auth | **Supabase** (auth + edge functions) |
+| Backend / auth | **Supabase** (auth + Deno edge functions) |
 | Routing | **React Router 6** |
 | Icons | **lucide-react** |
+| Forms & validation | **react-hook-form** + **zod** |
 
 ---
 
@@ -105,12 +138,36 @@ supabase/functions/  # edge functions (Binance proxies, IP, orders)
 
 ---
 
+## 📜 Available Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server with hot reload. |
+| `npm run build` | Type-check and build the production bundle into `dist/`. |
+| `npm run build:dev` | Build in development mode (unminified, source-mapped). |
+| `npm run preview` | Serve the production build locally for a final look. |
+| `npm run lint` | Run ESLint across the project. |
+
+---
+
 ## 🧭 Live Demo
 
 Live demo — **deploying soon.**
 
 ---
 
+## 🤝 Contributing
+
+Contributions are welcome! If you spot a bug or have an idea:
+
+1. Fork the repo and create a branch (`git checkout -b feat/your-idea`).
+2. Make your change and keep the build green (`npm run build` and `npm run lint`).
+3. Open a pull request describing what you changed and why.
+
+For anything larger, open an issue first so we can talk it through.
+
+---
+
 ## 📜 License
 
-Released under the MIT License. Trade responsibly — this dashboard is a lookout, not financial advice. 📈
+Released under the [MIT License](LICENSE). Trade responsibly — this dashboard is a lookout, not financial advice. 📈
