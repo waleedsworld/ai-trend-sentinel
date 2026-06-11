@@ -6,6 +6,9 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
+import { Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useWatchlist } from "@/hooks/use-watchlist";
 import { CoinVolatileView } from "./CoinVolatileView";
 import {
   Select,
@@ -34,6 +37,9 @@ interface CoinSplitViewProps {
 export function CoinSplitView({ filter }: CoinSplitViewProps) {
   const [hoveredCoin, setHoveredCoin] = useState<string | null>(null);
   const [viewType, setViewType] = useState<string>("profit-loss");
+  // When enabled, only coins the trader has starred are shown.
+  const [watchlistOnly, setWatchlistOnly] = useState<boolean>(false);
+  const { isWatched, toggle, count } = useWatchlist();
   const navigate = useNavigate();
 
   const { data: coins = [], isLoading, error } = useQuery({
@@ -102,6 +108,7 @@ export function CoinSplitView({ filter }: CoinSplitViewProps) {
   }
 
   const filteredCoins = (coins as CoinData[]).filter((coin: CoinData) => {
+    if (watchlistOnly && !isWatched(coin.symbol)) return false;
     if (!filter) return true;
     return filter === "profit" ? coin.profit : !coin.profit;
   });
@@ -111,7 +118,9 @@ export function CoinSplitView({ filter }: CoinSplitViewProps) {
 
   console.log(`Split view rendering ${profitCoins.length} profit coins and ${lossCoins.length} loss coins`);
 
-  if (filteredCoins.length === 0) {
+  // Only bail out early when the emptiness is not caused by the watchlist
+  // toggle; otherwise the toggle itself would vanish and trap the user.
+  if (filteredCoins.length === 0 && !watchlistOnly) {
     return (
       <div className="text-center py-8">
         <p className="text-muted-foreground">No coins found matching the selected filter.</p>
@@ -133,8 +142,26 @@ export function CoinSplitView({ filter }: CoinSplitViewProps) {
             ${parseFloat(coin.lastPrice.toString()).toFixed(8)}
           </p>
         </div>
-        <div className={`text-sm ${coin.profit ? 'text-green-500' : 'text-red-500'}`}>
-          {parseFloat(coin.priceChangePercent.toString()).toFixed(2)}%
+        <div className="flex items-center gap-2">
+          <div className={`text-sm ${coin.profit ? 'text-green-500' : 'text-red-500'}`}>
+            {parseFloat(coin.priceChangePercent.toString()).toFixed(2)}%
+          </div>
+          {/* Star toggles the coin in/out of the persisted watchlist. Stop
+              propagation so tapping the star never triggers card navigation. */}
+          <button
+            type="button"
+            aria-label={isWatched(coin.symbol) ? "Remove from watchlist" : "Add to watchlist"}
+            aria-pressed={isWatched(coin.symbol)}
+            className="text-muted-foreground transition-colors hover:text-yellow-500"
+            onClick={(event) => {
+              event.stopPropagation();
+              toggle(coin.symbol);
+            }}
+          >
+            <Star
+              className={`h-4 w-4 ${isWatched(coin.symbol) ? "fill-yellow-400 text-yellow-400" : ""}`}
+            />
+          </button>
         </div>
       </div>
 
@@ -173,16 +200,28 @@ export function CoinSplitView({ filter }: CoinSplitViewProps) {
 
   return (
     <div className="space-y-4">
-      <div className="w-[200px]">
-        <Select value={viewType} onValueChange={setViewType}>
-          <SelectTrigger>
-            <SelectValue placeholder="Select view type" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="profit-loss">Profit/Loss View</SelectItem>
-            <SelectItem value="volatile">Volatility View</SelectItem>
-          </SelectContent>
-        </Select>
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="w-[200px]">
+          <Select value={viewType} onValueChange={setViewType}>
+            <SelectTrigger>
+              <SelectValue placeholder="Select view type" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="profit-loss">Profit/Loss View</SelectItem>
+              <SelectItem value="volatile">Volatility View</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        {/* Quick toggle to narrow the grid down to starred coins only. */}
+        <Button
+          variant={watchlistOnly ? "default" : "outline"}
+          size="sm"
+          onClick={() => setWatchlistOnly((prev) => !prev)}
+          className="gap-2"
+        >
+          <Star className={`h-4 w-4 ${watchlistOnly ? "fill-current" : ""}`} />
+          Watchlist{count > 0 ? ` (${count})` : ""}
+        </Button>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
