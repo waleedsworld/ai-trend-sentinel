@@ -1,5 +1,8 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Download } from "lucide-react";
+import { downloadCsv, type CsvColumn } from "@/lib/exportCsv";
 
 interface Asset {
   id: string;
@@ -17,13 +20,43 @@ interface AssetsTableProps {
   isLoading: boolean;
 }
 
+// Column definition shared between the on-screen table and the CSV export so
+// both stay in sync when fields change.
+const csvColumns: CsvColumn<Asset>[] = [
+  { header: "Symbol", accessor: (a) => a.symbol },
+  { header: "Type", accessor: (a) => a.account_type },
+  { header: "Free", accessor: (a) => a.free },
+  { header: "Locked", accessor: (a) => a.locked },
+  { header: "Total", accessor: (a) => a.free + a.locked },
+  { header: "Last Updated", accessor: (a) => a.last_updated },
+];
+
 export const AssetsTable = ({ assets, isLoading }: AssetsTableProps) => {
   if (isLoading) {
     return <div>Loading assets...</div>;
   }
 
+  const handleExport = () => {
+    const stamp = new Date().toISOString().slice(0, 10);
+    downloadCsv(`assets-${stamp}`, assets, csvColumns);
+  };
+
   return (
-    <div className="rounded-md border">
+    <div className="space-y-3">
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-semibold">Holdings</h2>
+        <Button
+          variant="outline"
+          size="sm"
+          className="gap-2"
+          onClick={handleExport}
+          disabled={assets.length === 0}
+        >
+          <Download className="h-4 w-4" />
+          Export CSV
+        </Button>
+      </div>
+      <div className="rounded-md border">
       <Table>
         <TableHeader>
           <TableRow>
@@ -52,6 +85,7 @@ export const AssetsTable = ({ assets, isLoading }: AssetsTableProps) => {
           ))}
         </TableBody>
       </Table>
+      </div>
     </div>
   );
 };
