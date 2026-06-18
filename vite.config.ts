@@ -13,9 +13,19 @@ export default defineConfig(({ mode }) => ({
     target: "es2015",
     sourcemap: mode === "development",
     minify: mode === "production",
+    // Raise the warning threshold now that vendors are split into their
+    // own long-term-cacheable chunks below.
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
-        manualChunks: undefined,
+        // Split heavy third-party libraries into stable vendor chunks so
+        // they can be cached independently of app code across deploys.
+        manualChunks: {
+          "react-vendor": ["react", "react-dom", "react-router-dom"],
+          charts: ["recharts"],
+          query: ["@tanstack/react-query"],
+          supabase: ["@supabase/supabase-js"],
+        },
       },
     },
   },
