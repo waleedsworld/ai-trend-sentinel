@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Keep authenticated, data-heavy dashboard routes out of search indexes.
+Disallow: /predictions/settings
+Disallow: /assets
+Disallow: /spent-profits
+Disallow: /leverage
