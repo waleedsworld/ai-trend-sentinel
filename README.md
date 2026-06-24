@@ -4,7 +4,11 @@
 
 AI Trend Sentinel pulls market chatter, on-chain whale activity, and Binance market data into a single React dashboard, then layers sentiment scoring and prediction views on top. It's built for the moment you want the *shape* of the market at a glance — bullish, bearish, or just plain choppy — without drowning in raw numbers.
 
-![Dashboard](docs/media/dashboard.png)
+![AI Trend Sentinel dashboard walkthrough](assets/demo.gif)
+
+<p align="center"><em>The Sentinel dashboard — profit/loss cards, live performance chart, market-sentiment gauges, and a whale-activity feed on one screen.</em></p>
+
+> Prefer a still? See the full-resolution [dashboard screenshot](assets/dashboard.png).
 
 ---
 
