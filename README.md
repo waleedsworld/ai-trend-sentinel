@@ -77,6 +77,27 @@ npm run preview    # serve the production build locally
 
 ---
 
+## 🧪 Testing
+
+Unit and component tests run on [Vitest](https://vitest.dev/) + Testing Library; end-to-end smoke tests run on [Playwright](https://playwright.dev/).
+
+```bash
+npm run test           # unit + component tests (jsdom)
+npm run test:watch     # watch mode
+npm run test:coverage  # coverage report (text + html)
+npm run test:e2e       # Playwright smoke tests (builds & serves the app)
+```
+
+What's covered:
+
+- **Unit** — profit/loss and prediction math (`src/utils/predictionCalculations`), cumulative chart aggregation (`src/utils/chartDataProcessing`), and the trade-alert queue/rate-limit logic (`src/utils/notificationService`).
+- **Component / hook** — the sentiment stats card, the `useTheme` dark/light toggle, and the 404 page.
+- **End-to-end** — the SPA boots, the dashboard shell and Sign In dialog render, and unknown routes fall through to the 404 page with a working link home.
+
+CI runs the whole suite plus a production build on every push and pull request (`.github/workflows/ci.yml`).
+
+---
+
 ## 🔌 Configuration
 
 The Supabase project is wired up in `src/integrations/supabase/client.ts` using a **public anon key** (safe to ship in the client — that's what it's for). If you want to point the app at your own Supabase project:
