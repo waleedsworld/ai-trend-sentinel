@@ -12,6 +12,7 @@ import { ThemeSupa } from "@supabase/auth-ui-shared";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { useExperiment } from "@/hooks/use-experiment";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import {
   Dialog,
@@ -25,6 +26,7 @@ import {
 const Index = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
+  const signInCta = useExperiment("signInCtaCopy");
   const [session, setSession] = useState(null);
 
   useEffect(() => {
@@ -37,6 +39,7 @@ const Index = () => {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
       if (session) {
+        signInCta.track("sign_in_success");
         toast({
           title: "Welcome back!",
           description: "You have successfully signed in.",
@@ -45,7 +48,7 @@ const Index = () => {
     });
 
     return () => subscription.unsubscribe();
-  }, [toast]);
+  }, [toast, signInCta]);
 
   return (
     <SidebarProvider>
@@ -62,8 +65,11 @@ const Index = () => {
                 {!session ? (
                   <Dialog>
                     <DialogTrigger asChild>
-                      <Button variant="default">
-                        Sign In
+                      <Button
+                        variant="default"
+                        onClick={() => signInCta.track("sign_in_click")}
+                      >
+                        {signInCta.is("getStarted") ? "Get Started" : "Sign In"}
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-[425px]">
