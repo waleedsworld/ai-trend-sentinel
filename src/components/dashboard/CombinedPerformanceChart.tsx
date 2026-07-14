@@ -90,7 +90,7 @@ export function CombinedPerformanceChart({ title, viewId, filter }: CombinedPerf
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4">{title}</h2>
         <div className="animate-pulse">
-          <div className="h-64 bg-gray-200 rounded"></div>
+          <div className="h-64 bg-muted rounded"></div>
         </div>
       </Card>
     );

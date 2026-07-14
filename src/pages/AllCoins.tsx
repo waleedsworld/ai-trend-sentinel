@@ -29,6 +29,9 @@ const AllCoins = () => {
                   variant={viewMode === "folder" ? "default" : "outline"}
                   size="icon"
                   onClick={() => setViewMode("folder")}
+                  aria-label="Folder view"
+                  aria-pressed={viewMode === "folder"}
+                  title="Folder view"
                 >
                   <LayoutGrid className="h-4 w-4" />
                 </Button>
@@ -36,6 +39,9 @@ const AllCoins = () => {
                   variant={viewMode === "split" ? "default" : "outline"}
                   size="icon"
                   onClick={() => setViewMode("split")}
+                  aria-label="Split view"
+                  aria-pressed={viewMode === "split"}
+                  title="Split view"
                 >
                   <Split className="h-4 w-4" />
                 </Button>
@@ -43,6 +49,9 @@ const AllCoins = () => {
                   variant={viewMode === "sentiment" ? "default" : "outline"}
                   size="icon"
                   onClick={() => setViewMode("sentiment")}
+                  aria-label="Sentiment view"
+                  aria-pressed={viewMode === "sentiment"}
+                  title="Sentiment view"
                 >
                   <BarChart className="h-4 w-4" />
                 </Button>
